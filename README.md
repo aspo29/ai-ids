@@ -8,9 +8,9 @@ This project natively integrates Machine Learning (Isolation Forests), UEBA (Use
 ## Architecture Flow
 
 ```text
-Live Traffic / CSV Data
-│
-▼
+        Live Traffic / CSV Data
+                  │
+                  ▼
 ┌───────────────────────────────────────────┐
 │              AGENT LAYER                  │
 │  PacketAgent   FlowAgent   BehaviorAgent  │
@@ -18,22 +18,22 @@ Live Traffic / CSV Data
 │  SuricataAgent SyslogAgent ATMAgent       │
 │  CoreBankingAgent                         │
 └───────────────────────────────────────────┘
-│
-▼
+                  │
+                  ▼
 ┌───────────────────────────────────────────┐
 │         CORRELATION LAYER                 │
 │  CorrelationAgent → MITRE ATT&CK Mapping  │
 │  Lateral Movement Detection               │
 └───────────────────────────────────────────┘
-│
-▼
+                  │
+                  ▼
 ┌───────────────────────────────────────────┐
 │           RESPONSE LAYER                  │
 │  AlertAgent → SOC alerts                  │
 │  ResponseAgent → ACL endpoint isolation   │
 └───────────────────────────────────────────┘
-│
-▼
+                  │
+                  ▼
 ┌───────────────────────────────────────────┐
 │         VISIBILITY LAYER                  │
 │  Elasticsearch → Kibana SIEM              │
@@ -124,7 +124,7 @@ The `SWIFTAgent` actively verifies the rules of Banking Directives against segme
 It has been designed to be incredibly easy to invoke to allow plug-and-play local development and testing.
 
 ### System Requirements
-* **Python 3.11+** installed.
+* **Python 3.10+** installed.
 * **Elasticsearch & Kibana** if using the visual dashboard (or Docker to run them seamlessly).
 * The **Raw Dataset** (Due to Github file size limits, the primary 717 MB `cicids2017_cleaned.csv` is not in this repository. Please download it below).
 
@@ -193,7 +193,7 @@ docker-compose up -d
   python -m elastic.soc_dashboard
   # Dashboard will be live at: http://localhost:8888
   ```
-
+![dashboard](dashboard.gif)
 ---
 ## Looking Ahead: Future Improvements
 
