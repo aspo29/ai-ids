@@ -1,0 +1,117 @@
+{
+  "tactics": {
+    "TA0001": {
+      "name"       : "Initial Access",
+      "techniques" : {
+        "T1190": {"name": "Exploit Public-Facing Application", "agent": "PacketAgent"},
+        "T1133": {"name": "External Remote Services",          "agent": "FlowAgent"},
+        "T1078": {"name": "Valid Accounts",                    "agent": "BehaviorAgent"},
+        "T1566": {"name": "Phishing",                          "agent": "PacketAgent"}
+      }
+    },
+    "TA0002": {
+      "name"       : "Execution",
+      "techniques" : {
+        "T1059": {"name": "Command and Scripting Interpreter", "agent": "BehaviorAgent"},
+        "T1106": {"name": "Native API",                        "agent": "BehaviorAgent"},
+        "T1204": {"name": "User Execution",                    "agent": "BehaviorAgent"}
+      }
+    },
+    "TA0003": {
+      "name"       : "Persistence",
+      "techniques" : {
+        "T1547": {"name": "Boot or Logon Autostart",           "agent": "BehaviorAgent"},
+        "T1053": {"name": "Scheduled Task / Job",              "agent": "BehaviorAgent"},
+        "T1078": {"name": "Valid Accounts",                    "agent": "BehaviorAgent"}
+      }
+    },
+    "TA0004": {
+      "name"       : "Privilege Escalation",
+      "techniques" : {
+        "T1078": {"name": "Valid Accounts",                    "agent": "BehaviorAgent"},
+        "T1548": {"name": "Abuse Elevation Control Mechanism", "agent": "BehaviorAgent"},
+        "T1134": {"name": "Access Token Manipulation",         "agent": "BehaviorAgent"}
+      }
+    },
+    "TA0005": {
+      "name"       : "Defense Evasion",
+      "techniques" : {
+        "T1036": {"name": "Masquerading",                      "agent": "PacketAgent"},
+        "T1070": {"name": "Indicator Removal",                 "agent": "BehaviorAgent"},
+        "T1027": {"name": "Obfuscated Files or Information",   "agent": "TLSAgent"}
+      }
+    },
+    "TA0006": {
+      "name"       : "Credential Access",
+      "techniques" : {
+        "T1110": {"name": "Brute Force",                       "agent": "BehaviorAgent"},
+        "T1555": {"name": "Credentials from Password Stores",  "agent": "BehaviorAgent"},
+        "T1003": {"name": "OS Credential Dumping",             "agent": "BehaviorAgent"}
+      }
+    },
+    "TA0007": {
+      "name"       : "Discovery",
+      "techniques" : {
+        "T1083": {"name": "File and Directory Discovery",      "agent": "BehaviorAgent"},
+        "T1046": {"name": "Network Service Discovery",         "agent": "FlowAgent"},
+        "T1018": {"name": "Remote System Discovery",           "agent": "FlowAgent"}
+      }
+    },
+    "TA0008": {
+      "name"       : "Lateral Movement",
+      "techniques" : {
+        "T1021": {"name": "Remote Services",                   "agent": "CorrelationAgent"},
+        "T1091": {"name": "Replication Through Removable Media","agent": "BehaviorAgent"},
+        "T1080": {"name": "Taint Shared Content",              "agent": "BehaviorAgent"}
+      }
+    },
+    "TA0009": {
+      "name"       : "Collection",
+      "techniques" : {
+        "T1530": {"name": "Data from Cloud Storage",           "agent": "BehaviorAgent"},
+        "T1213": {"name": "Data from Information Repositories","agent": "BehaviorAgent"},
+        "T1114": {"name": "Email Collection",                  "agent": "BehaviorAgent"}
+      }
+    },
+    "TA0010": {
+      "name"       : "Exfiltration",
+      "techniques" : {
+        "T1048": {"name": "Exfiltration Over Alt Protocol",    "agent": "TLSAgent"},
+        "T1041": {"name": "Exfiltration Over C2 Channel",      "agent": "TLSAgent"},
+        "T1071": {"name": "Application Layer Protocol",        "agent": "FlowAgent"}
+      }
+    },
+    "TA0011": {
+      "name"       : "Command and Control",
+      "techniques" : {
+        "T1071": {"name": "Application Layer Protocol",        "agent": "FlowAgent"},
+        "T1573": {"name": "Encrypted Channel",                 "agent": "TLSAgent"},
+        "T1095": {"name": "Non-Application Layer Protocol",    "agent": "PacketAgent"},
+        "T1568": {"name": "Dynamic Resolution",                "agent": "FlowAgent"}
+      }
+    },
+    "TA0040": {
+      "name"       : "Impact",
+      "techniques" : {
+        "T1486": {"name": "Data Encrypted for Impact",         "agent": "TLSAgent"},
+        "T1489": {"name": "Service Stop",                      "agent": "BehaviorAgent"},
+        "T1498": {"name": "Network Denial of Service",         "agent": "FlowAgent"}
+      }
+    },
+    "TA0042": {
+      "name"       : "Resource Development",
+      "techniques" : {
+        "T1583": {"name": "Acquire Infrastructure",            "agent": "FlowAgent"},
+        "T1587": {"name": "Develop Capabilities",              "agent": "PacketAgent"}
+      }
+    },
+    "TA0043": {
+      "name"       : "Reconnaissance",
+      "techniques" : {
+        "T1595": {"name": "Active Scanning",                   "agent": "FlowAgent"},
+        "T1592": {"name": "Gather Victim Host Information",    "agent": "PacketAgent"},
+        "T1589": {"name": "Gather Victim Identity Information","agent": "BehaviorAgent"}
+      }
+    }
+  }
+}

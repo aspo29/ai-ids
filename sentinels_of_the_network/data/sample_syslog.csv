@@ -1,0 +1,16 @@
+timestamp,hostname,facility,severity,program,pid,message,src_ip,event_type
+2026-04-19T08:01:00,pumori-cbs-01,auth,INFO,sshd,1234,Accepted publickey for admin from 10.10.4.10 port 52341,10.10.4.10,AUTH_SUCCESS
+2026-04-19T08:05:00,pumori-cbs-01,auth,WARNING,sshd,1235,Failed password for root from 10.10.5.45 port 55123 ssh2,10.10.5.45,AUTH_FAILURE
+2026-04-19T02:13:00,swift-gw-01,auth,CRITICAL,sshd,1236,Failed password for swift_op from 185.220.101.45 port 44321 ssh2,185.220.101.45,AUTH_FAILURE
+2026-04-19T02:14:00,swift-gw-01,auth,CRITICAL,sshd,1237,Failed password for swift_op from 185.220.101.45 port 44322 ssh2,185.220.101.45,AUTH_FAILURE
+2026-04-19T02:15:00,swift-gw-01,auth,CRITICAL,sudo,1238,swift_op : command not allowed ; USER=root ; COMMAND=/bin/bash,185.220.101.45,PRIV_ESCALATION
+2026-04-19T09:00:00,atm-switch-01,daemon,INFO,atmd,2001,ATM transaction processed TID=ATM001 amount=5000 NPR terminal=ATM-KTM-001,10.10.3.10,ATM_TRANSACTION
+2026-04-19T23:45:00,pumori-cbs-01,auth,WARNING,sudo,1240,admin : TTY=pts/0 ; USER=root ; COMMAND=/usr/bin/mysqldump,10.10.4.15,PRIV_ESCALATION
+2026-04-19T03:22:00,pumori-cbs-01,daemon,ERROR,mysqld,3001,Access denied for user cbs_user from 10.10.6.20,10.10.6.20,DB_ACCESS_DENIED
+2026-04-19T10:00:00,pumori-cbs-01,daemon,INFO,mysqld,3002,Connect cbs_user from 10.10.4.10,10.10.4.10,DB_CONNECT
+2026-04-19T01:30:00,swift-gw-01,daemon,CRITICAL,swiftd,4001,SWIFT message MT202 amount=3500000 USD operator=OP777 UNAUTHORIZED,10.10.1.10,SWIFT_ALERT
+2026-04-19T11:00:00,nrb-report-01,daemon,INFO,rsyslogd,5001,Log forwarding active to NRB SIEM 10.10.7.10,10.10.7.10,SYSLOG_FWD
+2026-04-19T04:10:00,atm-switch-01,auth,CRITICAL,atmd,2002,Multiple failed PIN attempts TID=ATM002 card=****1234,10.10.3.10,ATM_FRAUD
+2026-04-19T08:30:00,pumori-cbs-01,daemon,INFO,cbsd,6001,User OP001 login CBS module REMITTANCE from 10.10.4.10,10.10.4.10,CBS_LOGIN
+2026-04-19T22:55:00,pumori-cbs-01,daemon,WARNING,cbsd,6002,User OP777 login CBS module SWIFT_TRANSFER from 10.10.5.45 AFTER_HOURS,10.10.5.45,CBS_AFTER_HOURS
+2026-04-19T05:00:00,firewall-01,kern,CRITICAL,iptables,7001,BLOCKED src=10.10.6.50 dst=10.10.1.10 dpt=443 POLICY_VIOLATION,10.10.6.50,FW_BLOCK

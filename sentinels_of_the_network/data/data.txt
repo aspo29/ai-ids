@@ -1,0 +1,26 @@
+https://www.kaggle.com/datasets/ericanacletoribeiro/cicids2017-cleaned-and-preprocessed?resource=download
+
+Create sample_behavior.csv
+What each column means:
+event_id            → Windows Event ID
+                      4624 = successful logon
+                      4625 = failed logon
+                      4672 = privileged account logon
+
+user_id             → identifier for the user account
+logon_hour          → hour of day login occurred (0–23)
+failed_logins       → number of failed login attempts
+db_queries          → number of database queries in session
+files_accessed      → number of files opened
+privileged_actions  → number of admin/privileged operations
+remote_logins       → 1 if logged in remotely, 0 if local
+bytes_transferred   → total bytes sent/received in session
+session_duration_min→ how long the session lasted in minutes
+
+Suspicious rows to notice in the data:
+user_011 → logged in at 1am, 980 db queries, 45 privileged actions
+user_017 → logged in at 11pm, 750 db queries, 38 privileged actions
+user_024 → logged in at midnight, 1200 db queries, 60 privileged actions
+user_004 → 8 failed logins at 2am
+user_007 → 12 failed logins at 3am
+user_021 → 20 failed logins at 2am — highest brute force signal

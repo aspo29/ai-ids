@@ -1,0 +1,257 @@
+{
+  "behavior_type_map": {
+    "CREDENTIAL_ABUSE": {
+      "tactic"      : "Credential Access",
+      "tactic_id"   : "TA0006",
+      "technique_id": "T1110",
+      "technique"   : "Brute Force",
+      "stage"       : "Stage 3 — Credential Access",
+      "description" : "Repeated failed logins — brute force or password spraying",
+      "severity"    : "HIGH"
+    },
+    "PRIVILEGE_MISUSE": {
+      "tactic"      : "Privilege Escalation",
+      "tactic_id"   : "TA0004",
+      "technique_id": "T1078",
+      "technique"   : "Valid Accounts",
+      "stage"       : "Stage 4 — Privilege Escalation",
+      "description" : "Privileged account performing abnormal admin operations",
+      "severity"    : "HIGH"
+    },
+    "INSIDER_THREAT": {
+      "tactic"      : "Collection",
+      "tactic_id"   : "TA0009",
+      "technique_id": "T1530",
+      "technique"   : "Data from Cloud Storage / Internal Repos",
+      "stage"       : "Stage 6 — Collection",
+      "description" : "Off-hours access with high DB query volume — potential exfiltration",
+      "severity"    : "CRITICAL"
+    },
+    "ANOMALOUS_BEHAVIOR": {
+      "tactic"      : "Discovery",
+      "tactic_id"   : "TA0007",
+      "technique_id": "T1083",
+      "technique"   : "File and Directory Discovery",
+      "stage"       : "Stage 3 — Discovery",
+      "description" : "Unusual behavioral pattern — does not match known signature",
+      "severity"    : "MEDIUM"
+    },
+    "LATERAL_MOVEMENT": {
+      "tactic"      : "Lateral Movement",
+      "tactic_id"   : "TA0008",
+      "technique_id": "T1021",
+      "technique"   : "Remote Services",
+      "stage"       : "Stage 5 — Lateral Movement",
+      "description" : "Coordinated signals across agents — attacker moving internally",
+      "severity"    : "CRITICAL"
+    },
+    "BLACKLISTED_JA3": {
+      "tactic"      : "Command and Control",
+      "tactic_id"   : "TA0011",
+      "technique_id": "T1573",
+      "technique"   : "Encrypted Channel",
+      "stage"       : "Stage 2 — Command and Control",
+      "description" : "TLS fingerprint matches known malware C2 communication pattern",
+      "severity"    : "CRITICAL"
+    },
+    "BLACKLISTED_JA3S": {
+      "tactic"      : "Command and Control",
+      "tactic_id"   : "TA0011",
+      "technique_id": "T1573",
+      "technique"   : "Encrypted Channel",
+      "stage"       : "Stage 2 — Command and Control",
+      "description" : "Server TLS fingerprint matches known C2 infrastructure",
+      "severity"    : "CRITICAL"
+    },
+    "ENCRYPTED_C2": {
+      "tactic"      : "Exfiltration",
+      "tactic_id"   : "TA0010",
+      "technique_id": "T1041",
+      "technique"   : "Exfiltration Over C2 Channel",
+      "stage"       : "Stage 7 — Exfiltration",
+      "description" : "Large encrypted data transfer matching C2 exfil pattern",
+      "severity"    : "CRITICAL"
+    },
+    "ANOMALOUS_TLS": {
+      "tactic"      : "Defense Evasion",
+      "tactic_id"   : "TA0005",
+      "technique_id": "T1027",
+      "technique"   : "Obfuscated Files or Information",
+      "stage"       : "Stage 3 — Defense Evasion",
+      "description" : "Unusual TLS cipher or version combination — possible evasion",
+      "severity"    : "HIGH"
+    },
+    "NETWORK_SCAN": {
+      "tactic"      : "Reconnaissance",
+      "tactic_id"   : "TA0043",
+      "technique_id": "T1595",
+      "technique"   : "Active Scanning",
+      "stage"       : "Stage 1 — Reconnaissance",
+      "description" : "Systematic port or service scanning detected",
+      "severity"    : "MEDIUM"
+    },
+    "SERVICE_DISCOVERY": {
+      "tactic"      : "Discovery",
+      "tactic_id"   : "TA0007",
+      "technique_id": "T1046",
+      "technique"   : "Network Service Discovery",
+      "stage"       : "Stage 3 — Discovery",
+      "description" : "Enumeration of internal network services",
+      "severity"    : "MEDIUM"
+    },
+    "DATA_EXFILTRATION": {
+      "tactic"      : "Exfiltration",
+      "tactic_id"   : "TA0010",
+      "technique_id": "T1048",
+      "technique"   : "Exfiltration Over Alternative Protocol",
+      "stage"       : "Stage 7 — Exfiltration",
+      "description" : "Large outbound transfer over non-standard port or protocol",
+      "severity"    : "CRITICAL"
+    },
+    "PERSISTENCE": {
+      "tactic"      : "Persistence",
+      "tactic_id"   : "TA0003",
+      "technique_id": "T1053",
+      "technique"   : "Scheduled Task / Job",
+      "stage"       : "Stage 2 — Persistence",
+      "description" : "Suspicious scheduled task or autostart mechanism detected",
+      "severity"    : "HIGH"
+    },
+    "IMPACT": {
+      "tactic"      : "Impact",
+      "tactic_id"   : "TA0040",
+      "technique_id": "T1486",
+      "technique"   : "Data Encrypted for Impact",
+      "stage"       : "Stage 8 — Impact",
+      "description" : "Possible ransomware — mass file encryption detected",
+      "severity"    : "CRITICAL"
+    },
+    "NRB_ZONE_VIOLATION": {
+      "tactic"      : "Lateral Movement",
+      "tactic_id"   : "TA0008",
+      "technique_id": "T1021",
+      "technique"   : "Remote Services",
+      "stage"       : "Stage 5 — Lateral Movement",
+      "description" : "Unauthorized cross-zone traffic violating NRB network segmentation policy",
+      "severity"    : "CRITICAL"
+    },
+    "CORE_BANKING_BREACH": {
+      "tactic"      : "Initial Access",
+      "tactic_id"   : "TA0001",
+      "technique_id": "T1190",
+      "technique"   : "Exploit Public-Facing Application",
+      "stage"       : "Stage 1 — Initial Access",
+      "description" : "Unauthorized access attempt to core banking system from DMZ — NRB Rule 002",
+      "severity"    : "CRITICAL"
+    },
+    "SWIFT_UNAUTHORIZED": {
+      "tactic"      : "Collection",
+      "tactic_id"   : "TA0009",
+      "technique_id": "T1213",
+      "technique"   : "Data from Information Repositories",
+      "stage"       : "Stage 6 — Collection",
+      "description" : "Unauthorized system accessing SWIFT messaging subnet — potential financial fraud",
+      "severity"    : "CRITICAL"
+    },
+    "OFF_HOURS_SWIFT": {
+      "tactic"      : "Exfiltration",
+      "tactic_id"   : "TA0010",
+      "technique_id": "T1048",
+      "technique"   : "Exfiltration Over Alternative Protocol",
+      "stage"       : "Stage 7 — Exfiltration",
+      "description" : "SWIFT transaction outside business hours without dual authorization — NRB Rule 005",
+      "severity"    : "CRITICAL"
+    },
+    "HIGH_VALUE_ALERT": {
+      "tactic"      : "Exfiltration",
+      "tactic_id"   : "TA0010",
+      "technique_id": "T1041",
+      "technique"   : "Exfiltration Over C2 Channel",
+      "stage"       : "Stage 7 — Exfiltration",
+      "description" : "Unauthorized high-value SWIFT transaction — possible Bangladesh-style heist",
+      "severity"    : "CRITICAL"
+    },
+    "MASS_MESSAGE_BURST": {
+      "tactic"      : "Impact",
+      "tactic_id"   : "TA0040",
+      "technique_id": "T1498",
+      "technique"   : "Network Denial of Service",
+      "stage"       : "Stage 8 — Impact",
+      "description" : "Abnormal SWIFT message volume — possible automated fraud or system compromise",
+      "severity"    : "HIGH"
+    },
+    "ANOMALOUS_SWIFT": {
+      "tactic"      : "Discovery",
+      "tactic_id"   : "TA0007",
+      "technique_id": "T1046",
+      "technique"   : "Network Service Discovery",
+      "stage"       : "Stage 3 — Discovery",
+      "description" : "Statistically anomalous SWIFT traffic pattern detected by Isolation Forest",
+      "severity"    : "HIGH"
+    }
+  },
+
+  "source_map": {
+    "PacketAgent": {
+      "tactic"      : "Initial Access",
+      "tactic_id"   : "TA0001",
+      "technique_id": "T1190",
+      "technique"   : "Exploit Public Facing Application",
+      "stage"       : "Stage 1 — Initial Access",
+      "description" : "Suspicious packet patterns — possible exploit or malformed traffic",
+      "severity"    : "HIGH"
+    },
+    "FlowAgent": {
+      "tactic"      : "Command and Control",
+      "tactic_id"   : "TA0011",
+      "technique_id": "T1071",
+      "technique"   : "Application Layer Protocol",
+      "stage"       : "Stage 2 — Command and Control",
+      "description" : "Abnormal NetFlow — possible C2 beaconing or lateral movement",
+      "severity"    : "HIGH"
+    },
+    "BehaviorAgent": {
+      "tactic"      : "Privilege Escalation",
+      "tactic_id"   : "TA0004",
+      "technique_id": "T1078",
+      "technique"   : "Valid Accounts",
+      "stage"       : "Stage 4 — Privilege Escalation",
+      "description" : "User behavior deviates from established baseline",
+      "severity"    : "HIGH"
+    },
+    "TLSAgent": {
+      "tactic"      : "Command and Control",
+      "tactic_id"   : "TA0011",
+      "technique_id": "T1573",
+      "technique"   : "Encrypted Channel",
+      "stage"       : "Stage 2 — Command and Control",
+      "description" : "Suspicious encrypted TLS traffic — JA3 fingerprint anomaly",
+      "severity"    : "HIGH"
+    },
+    "SWIFTAgent": {
+      "tactic"      : "Exfiltration",
+      "tactic_id"   : "TA0010",
+      "technique_id": "T1048",
+      "technique"   : "Exfiltration Over Alternative Protocol",
+      "stage"       : "Stage 7 — Exfiltration",
+      "description" : "SWIFT network anomaly — NRB banking compliance violation detected",
+      "severity"    : "CRITICAL"
+    }
+  },
+
+  "attack_chain_order": [
+    "Stage 1 — Reconnaissance",
+    "Stage 1 — Initial Access",
+    "Stage 2 — Persistence",
+    "Stage 2 — Command and Control",
+    "Stage 3 — Credential Access",
+    "Stage 3 — Defense Evasion",
+    "Stage 3 — Discovery",
+    "Stage 4 — Privilege Escalation",
+    "Stage 5 — Lateral Movement",
+    "Stage 6 — Collection",
+    "Stage 7 — Exfiltration",
+    "Stage 8 — Impact",
+    "Stage ? — Unknown"
+  ]
+}

@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+sentinels_of_the_network/data/cicids2017_cleaned.csv
+sentinels_of_the_network/logs/
+.env

@@ -1,0 +1,115 @@
+Sentinels of the Network — AI-Driven Intrusion Detection System (IDS)
+1. Foundational Concepts
+What is “Sentinels of the Network”?
+The term sentinel refers to an entity responsible for continuous surveillance. In the context of network security, it describes an intelligent monitoring system that persistently observes network traffic and system activity to identify potential threats in real time.
+What is an IDS?
+An Intrusion Detection System (IDS) is a security mechanism designed to monitor network traffic, system logs, and user behavior in order to detect unauthorized access, malicious activities, or violations of security policies. IDS solutions can operate at the network level (NIDS) or host level (HIDS).
+Why is AI integrated into IDS?
+Traditional IDS solutions primarily rely on signature-based detection, which limits them to identifying known threats. The integration of Artificial Intelligence (AI) and Machine Learning (ML) enables the system to learn normal behavioral patterns and detect previously unseen attacks (zero-day attacks) through anomaly detection and behavioral analysis.
+
+2. Core Definitions
+Anomalies
+Anomalies are deviations from established baseline behavior in network traffic or system activity. These deviations may indicate potential security threats.
+Zero-day attacks
+Zero-day attacks exploit previously unknown vulnerabilities for which no signatures or patches exist, making them difficult to detect using traditional methods.
+Suspicious network patterns
+These refer to irregular or potentially malicious communication behaviors, such as abnormal traffic volumes, repeated connection attempts, or communication with untrusted external entities.
+Banking network
+A banking network is a highly secure and segmented infrastructure that supports financial operations, including transaction processing, ATM services, interbank communication (e.g., SWIFT), and core banking systems.
+Signature-based rules
+Signature-based detection relies on predefined patterns or known attack signatures to identify threats. While effective for known attacks, it is ineffective against novel or evolving threats.
+
+3. Real-World Scenario Terminology
+Internal workstation
+An internal workstation is an endpoint device (e.g., employee computer) operating within the organization's private network.
+SWIFT messaging subnet
+A SWIFT messaging subnet is a logically isolated network segment dedicated to handling SWIFT (Society for Worldwide Interbank Financial Telecommunication) communications, ensuring secure financial message exchange.
+C2 beaconing (Command and Control)
+C2 beaconing refers to periodic communication between a compromised system and an external attacker-controlled server. This communication is often used to receive instructions or exfiltrate data.
+Correlation of signals
+Correlation involves aggregating and analyzing multiple independent alerts or data sources to identify a coordinated attack pattern rather than isolated events.
+Lateral movement
+Lateral movement describes the process by which an attacker moves across systems within a network after initial compromise, often to escalate privileges or access sensitive data.
+Auto-isolation of endpoints
+Auto-isolation refers to the automated containment of compromised systems by restricting their network access to prevent further spread of the attack.
+
+4. Attack Flow and Detection Process
+Initial anomaly detection: The system identifies abnormal outbound traffic from an internal workstation.
+C2 communication detection: The workstation establishes repeated connections with an unknown external IP address.
+Privilege misuse detection: A privileged account generates an unusually high number of database queries.
+Event correlation: The IDS correlates network anomalies and abnormal user behavior.
+Lateral movement identification: The system detects propagation of the attack across internal systems.
+Automated response: The IDS isolates affected endpoints and generates alerts for the Security Operations Center (SOC).
+Relevance in System Development
+Guides the design of real-time monitoring architectures
+Supports implementation of ML-based anomaly detection models
+Enables development of automated incident response mechanisms
+
+5. Technology Stack Overview
+Zeek / Suricata: Network traffic analysis and intrusion detection tools
+Apache Kafka: Distributed event streaming platform for real-time data pipelines
+Apache Flink: Stream processing framework for real-time analytics
+Isolation Forest: Unsupervised ML algorithm for anomaly detection
+Elastic SIEM: Security Information and Event Management platform for threat detection and response
+MITRE ATT&CK Framework: Knowledge base of adversarial tactics and techniques
+
+6. Agent-Based Pipeline Architecture
+Packet Agent (Deep Packet Inspection)
+This agent performs Deep Packet Inspection (DPI), analyzing the complete structure and content of network packets.
+Protocol anomalies: Deviations from standard communication protocols
+Malformed headers: Incorrect or manipulated packet header structures
+Payload analysis: Inspection of the data carried within packets
+JA3/JA3S fingerprinting: TLS fingerprinting technique used to identify encrypted traffic patterns without decryption
+Flow Agent (NetFlow-based Anomaly Detection)
+This agent analyzes aggregated traffic flow data.
+NetFlow/IPFIX: Metadata summarizing network communication flows
+Statistical deviation analysis: Identification of deviations from baseline traffic patterns
+Isolation Forest model: Detects anomalies by isolating rare observations in the dataset
+Behavior Agent (UEBA)
+The User and Entity Behavior Analytics (UEBA) agent monitors behavioral patterns.
+Windows Event Logs: Records of system and user activity
+Endpoint telemetry: Detailed operational data from endpoint devices
+Detects insider threats and compromised credentials using behavioral baselines
+Correlation Agent
+This agent performs multi-signal fusion by integrating alerts from multiple sources.
+Maps detected behaviors to attack stages using the MITRE ATT&CK framework
+Reduces false positives by filtering redundant or low-confidence alerts
+Response Agent
+This agent executes automated mitigation actions.
+Access Control Lists (ACLs): Network rules used to block or restrict traffic
+Blocks malicious IP addresses
+Sends alerts to the SOC
+Generates detailed logs for forensic analysis and incident tracking
+
+7. Technical Specifications
+Detection Techniques
+Signature-based detection: Identifies known vulnerabilities (CVEs)
+Anomaly-based detection: Detects deviations from normal patterns
+Behavioral detection (UEBA): Analyzes user and entity behavior
+Zero-day detection: Uses unsupervised learning to detect unknown threats
+Data Sources
+NetFlow/IPFIX records (network flow metadata)
+Zeek/Suricata logs (packet-level inspection data)
+Windows Event Logs (system and user activity)
+Syslog (standardized logging protocol)
+SWIFT message logs (financial transaction data)
+ATM network traffic (banking infrastructure data)
+Real-Time Requirements
+Sub-second alert generation latency
+Continuous streaming ML inference on live network traffic
+Banking Environment Context
+SWIFT network: Global interbank communication system
+ATM switch: Transaction routing system for ATMs
+Core banking system (e.g., Pumori/Pumori+): Centralized banking operations platform
+NRB network segments: Regulatory-compliant network zones defined by Nepal Rastra Bank
+
+8. Key Challenges
+Zero-day attack detection
+Requires identification of threats without prior signatures using behavioral and statistical models
+High-volume legitimate traffic
+Normal banking operations (e.g., batch processing, ATM reconciliation) may resemble anomalous behavior
+Alert fatigue
+Excessive false positives can overwhelm SOC analysts and reduce response effectiveness
+Encrypted traffic analysis
+Requires techniques such as JA3/JA3S fingerprinting to detect threats within TLS traffic without decryption
+

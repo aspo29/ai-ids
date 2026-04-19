@@ -1,0 +1,98 @@
+{
+  "description": "NRB-defined network segments — Nepal banking compliance",
+  "bank"       : "Sample Commercial Bank Nepal",
+  "regulator"  : "Nepal Rastra Bank (NRB)",
+  "updated"    : "2026-04-19",
+
+  "segments": {
+    "SWIFT_ZONE": {
+      "subnet"     : "10.10.1.0/24",
+      "ip_range"   : ["10.10.1.1", "10.10.1.254"],
+      "description": "SWIFT messaging subnet — ISO 9362 BIC-coded interbank transfers",
+      "allowed_in" : ["CORE_BANKING_ZONE"],
+      "allowed_out": ["CORE_BANKING_ZONE"],
+      "blocked"    : ["INTERNET_DMZ", "USER_ZONE", "ATM_ZONE"],
+      "compliance" : "NRB Directive 3/077 — Payment System",
+      "sensitivity": "CRITICAL"
+    },
+    "CORE_BANKING_ZONE": {
+      "subnet"     : "10.10.2.0/24",
+      "ip_range"   : ["10.10.2.1", "10.10.2.254"],
+      "description": "Core banking system — Pumori / Pumori+ CBS platform",
+      "allowed_in" : ["SWIFT_ZONE", "TELLER_ZONE"],
+      "allowed_out": ["SWIFT_ZONE", "TELLER_ZONE", "REPORT_ZONE"],
+      "blocked"    : ["INTERNET_DMZ", "USER_ZONE"],
+      "compliance" : "NRB Directive 6/075 — Core Banking Security",
+      "sensitivity": "CRITICAL"
+    },
+    "ATM_ZONE": {
+      "subnet"     : "10.10.3.0/24",
+      "ip_range"   : ["10.10.3.1", "10.10.3.254"],
+      "description": "ATM switch and terminal network — Visa/MasterCard processing",
+      "allowed_in" : ["CORE_BANKING_ZONE"],
+      "allowed_out": ["CORE_BANKING_ZONE"],
+      "blocked"    : ["INTERNET_DMZ", "SWIFT_ZONE", "USER_ZONE"],
+      "compliance" : "PCI-DSS + NRB ATM Security Guidelines",
+      "sensitivity": "HIGH"
+    },
+    "TELLER_ZONE": {
+      "subnet"     : "10.10.4.0/24",
+      "ip_range"   : ["10.10.4.1", "10.10.4.254"],
+      "description": "Bank teller workstations and branch operations",
+      "allowed_in" : ["CORE_BANKING_ZONE"],
+      "allowed_out": ["CORE_BANKING_ZONE", "REPORT_ZONE"],
+      "blocked"    : ["INTERNET_DMZ", "SWIFT_ZONE", "ATM_ZONE"],
+      "compliance" : "NRB Directive 6/075",
+      "sensitivity": "HIGH"
+    },
+    "USER_ZONE": {
+      "subnet"     : "10.10.5.0/24",
+      "ip_range"   : ["10.10.5.1", "10.10.5.254"],
+      "description": "General staff workstations and internal users",
+      "allowed_in" : ["INTERNET_DMZ"],
+      "allowed_out": ["INTERNET_DMZ", "REPORT_ZONE"],
+      "blocked"    : ["SWIFT_ZONE", "CORE_BANKING_ZONE", "ATM_ZONE"],
+      "compliance" : "NRB IT Security Framework",
+      "sensitivity": "MEDIUM"
+    },
+    "INTERNET_DMZ": {
+      "subnet"     : "10.10.6.0/24",
+      "ip_range"   : ["10.10.6.1", "10.10.6.254"],
+      "description": "Internet-facing DMZ — web banking, API gateway",
+      "allowed_in" : ["USER_ZONE"],
+      "allowed_out": ["USER_ZONE"],
+      "blocked"    : ["SWIFT_ZONE", "CORE_BANKING_ZONE", "ATM_ZONE", "TELLER_ZONE"],
+      "compliance" : "NRB Cybersecurity Framework 2079",
+      "sensitivity": "MEDIUM"
+    },
+    "REPORT_ZONE": {
+      "subnet"     : "10.10.7.0/24",
+      "ip_range"   : ["10.10.7.1", "10.10.7.254"],
+      "description": "Reporting and analytics servers — read-only data warehouse",
+      "allowed_in" : ["CORE_BANKING_ZONE", "TELLER_ZONE", "USER_ZONE"],
+      "allowed_out": [],
+      "blocked"    : ["INTERNET_DMZ", "SWIFT_ZONE", "ATM_ZONE"],
+      "compliance" : "NRB Reporting Standards",
+      "sensitivity": "MEDIUM"
+    }
+  },
+
+  "critical_assets": {
+    "swift_gateway"    : "10.10.1.10",
+    "swift_interface"  : "10.10.1.11",
+    "core_banking_primary": "10.10.2.10",
+    "core_banking_backup" : "10.10.2.11",
+    "atm_switch"       : "10.10.3.10",
+    "nrb_reporting"    : "10.10.7.10"
+  },
+
+  "nrb_compliance_rules": {
+    "rule_001": "No direct connection allowed from USER_ZONE to SWIFT_ZONE",
+    "rule_002": "No direct connection allowed from INTERNET_DMZ to CORE_BANKING_ZONE",
+    "rule_003": "All SWIFT transactions must be logged with timestamp and operator ID",
+    "rule_004": "ATM_ZONE must not communicate with INTERNET_DMZ directly",
+    "rule_005": "Off-hours SWIFT transactions require dual authorization",
+    "rule_006": "Core banking access outside 06:00-22:00 must be flagged",
+    "rule_007": "All cross-zone traffic must traverse firewall and be logged"
+  }
+}

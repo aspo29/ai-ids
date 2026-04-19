@@ -1,0 +1,79 @@
+{
+  "description": "Known malicious JA3/JA3S fingerprints — Sentinels IDS",
+  "sources": ["abuse.ch", "salesforce", "threatfox", "recorded_future"],
+  "updated": "2026-04-19",
+
+  "ja3_blacklist": {
+    "e7d705a3286e19ea42f587b344ee6865": {
+      "malware": "Cobalt Strike Beacon",
+      "family": "C2 Framework",
+      "severity": "CRITICAL",
+      "description": "Default Cobalt Strike Beacon TLS fingerprint — active C2 tool"
+    },
+    "72a589da586844d7f0818ce684948eea": {
+      "malware": "Metasploit Meterpreter",
+      "family": "C2 Framework",
+      "severity": "CRITICAL",
+      "description": "Metasploit Meterpreter reverse HTTPS shell fingerprint"
+    },
+    "c12f54a3f91dc7bafd92cb59fe009a35": {
+      "malware": "TrickBot",
+      "family": "Banking Trojan",
+      "severity": "CRITICAL",
+      "description": "TrickBot banking malware TLS communication fingerprint"
+    },
+    "6bea65473dd5a789807c1f946754e5f2": {
+      "malware": "Tor Browser",
+      "family": "Anonymization",
+      "severity": "HIGH",
+      "description": "Tor Browser default TLS fingerprint — anonymized traffic"
+    },
+    "ada81814b3a6c684c22af4fb3d9e9e07": {
+      "malware": "Emotet",
+      "family": "Banking Trojan",
+      "severity": "CRITICAL",
+      "description": "Emotet malware loader TLS fingerprint"
+    }
+  },
+
+  "ja3s_blacklist": {
+    "19e29534fd56ec43e5b00a5e5b9a2cef": {
+      "malware": "Cobalt Strike C2 Server",
+      "family": "C2 Framework",
+      "severity": "CRITICAL",
+      "description": "Known Cobalt Strike team server JA3S response fingerprint"
+    },
+    "7c02dbae662670040c7af9bd15fb7e2f": {
+      "malware": "Malicious HTTPS Server",
+      "family": "C2 Infrastructure",
+      "severity": "HIGH",
+      "description": "Malicious server responding with weak cipher selection"
+    },
+    "d6beff20fb5b0f3f70571e52e83c9eca": {
+      "malware": "Metasploit Handler",
+      "family": "C2 Framework",
+      "severity": "CRITICAL",
+      "description": "Metasploit multi/handler HTTPS listener response fingerprint"
+    },
+    "1b9ea0b655aedc0e91f21b7ca57efcd8": {
+      "malware": "TrickBot C2",
+      "family": "Banking Trojan",
+      "severity": "CRITICAL",
+      "description": "TrickBot C2 server response fingerprint"
+    },
+    "3bad59df55f4f8ebe9a7c7e9b20ef75a": {
+      "malware": "Tor Hidden Service",
+      "family": "Anonymization",
+      "severity": "HIGH",
+      "description": "Tor hidden service TLS server response fingerprint"
+    }
+  },
+
+  "suspicious_patterns": {
+    "old_tls_versions": [768, 769, 770],
+    "weak_ciphers": [47, 53, 10, 22],
+    "no_sni": true,
+    "high_duration_sec": 300,
+    "high_bytes": 1048576
+  }
+}
